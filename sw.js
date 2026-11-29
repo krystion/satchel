@@ -1,6 +1,6 @@
 // Serves the app from Cache Storage so it opens with no network, and adds the
 // cross-origin isolation headers that let the model run on several threads.
-const SHELL = 'satchel-shell-v2';
+const SHELL = 'satchel-shell-v3';
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'engine.js', 'worker.js', 'search-core.js',
   'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'proof.html',

@@ -62,7 +62,21 @@ async function loadMeta() {
     const hit = await caches.match('data/meta.json', { ignoreSearch: true }).catch(() => null);
     meta = hit ? await hit.json() : null;
   }
-  try { vendor = await (await fetch('vendor/files.json')).json(); } catch (e) { vendor = []; }
+  await loadVendor();
+}
+
+// The list of model runtime files. Without it the library would be saved
+// with no runtime, so a failed fetch is retried and then read from storage.
+async function loadVendor() {
+  for (let i = 0; i < 3 && !vendor.length; i++) {
+    try {
+      const r = await fetch('vendor/files.json', { cache: 'no-cache' });
+      if (r.ok) { vendor = await r.json(); break; }
+    } catch (e) { /* tried below */ }
+    const hit = await caches.match('vendor/files.json', { ignoreSearch: true }).catch(() => null);
+    if (hit) vendor = await hit.json().catch(() => []);
+    if (!vendor.length) await new Promise((ok) => setTimeout(ok, 400));
+  }
 }
 
 function libraryFiles() {
@@ -71,7 +85,7 @@ function libraryFiles() {
 }
 
 async function librarySaved() {
-  if (!meta || !('caches' in self)) return false;
+  if (!meta || !vendor.length || !('caches' in self)) return false;
   const c = await caches.open(libCache());
   const keys = new Set((await c.keys()).map((r) => r.url));
   return libraryFiles().every(([f]) => keys.has(new URL(f, location.href).href));
@@ -80,6 +94,12 @@ async function librarySaved() {
 async function saveLibrary() {
   const btn = $('#lib-save');
   btn.disabled = true;
+  if (!vendor.length) await loadVendor();
+  if (!vendor.length) {
+    $('#lib-progress').textContent = 'Stopped: could not read the list of runtime files. Tap Save library to try again.';
+    btn.disabled = false;
+    return;
+  }
   const files = libraryFiles();
   const total = files.reduce((a, [, b]) => a + b, 0);
   let done = 0;
