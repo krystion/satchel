@@ -42,11 +42,16 @@ const log = { browser: browserName, model: modelId, started: new Date().toISOStr
 const step = (name, data = {}) => { const s = { name, t: new Date().toISOString(), ...data }; log.steps.push(s); console.log(name, JSON.stringify(data)); };
 
 const type = browserName === 'webkit' ? webkit : chromium;
-const browser = await type.launch({ args: browserName === 'chromium' ? ['--enable-features=SharedArrayBuffer'] : [] });
 const device = { ...devices['iPhone 15'] };
 if (browserName === 'chromium') delete device.defaultBrowserType;
-const context = await browser.newContext({ ...device, serviceWorkers: 'allow' });
-const page = await context.newPage();
+// A profile on disk, like an installed app. Private contexts keep storage in
+// memory and refuse files the size of a model.
+const profile = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || '/tmp', `satchel-${tag}-`));
+const context = await type.launchPersistentContext(profile, {
+  ...device, serviceWorkers: 'allow', args: browserName === 'chromium' ? ['--enable-features=SharedArrayBuffer'] : [],
+});
+const browser = { close: () => context.close() };
+const page = context.pages()[0] || await context.newPage();
 const consoleErrors = [];
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 300)); });
 page.on('pageerror', (e) => consoleErrors.push(String(e).slice(0, 300)));

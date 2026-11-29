@@ -39,7 +39,10 @@ document.querySelector('#runs').innerHTML = runs.length ? '<tr><th>Browser</th><
   const med = t.length ? t[Math.floor(t.length / 2)].toFixed(1) + ' s' : '-';
   const done = findStep(r, 'offline session done');
   const err = findStep(r, 'error');
-  return `<tr><td>${esc(r.browser)}</td><td>${esc(names[r.model] || r.model)}</td><td class="n">${r.answers.length}${err.message ? ' (stopped: ' + esc(err.message.split('\n')[0].slice(0, 90)) + ')' : ''}</td><td class="n">${med}</td><td class="n">${done.externalRequests ?? '-'}</td></tr>`;
+  const dl = findStep(r, 'model downloaded');
+  const saved = r.model === 'none' || (dl.state || []).includes(r.model);
+  const writer = saved ? esc(names[r.model] || r.model) : `${esc(names[r.model] || r.model)} not saved (${esc((dl.text || '').replace(/^Download stopped: /, '').slice(0, 80))}), so sources only`;
+  return `<tr><td>${esc(r.browser)}</td><td>${writer}</td><td class="n">${r.answers.length}${err.message ? ' (stopped: ' + esc(err.message.split('\n')[0].slice(0, 90)) + ')' : ''}</td><td class="n">${med}</td><td class="n">${done.externalRequests ?? '-'}</td></tr>`;
 }).join('') : '<tr><td>No runs published yet.</td></tr>';
 
 const ret = await get('retrieval.json');

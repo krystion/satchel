@@ -17,6 +17,7 @@ export function stem(w) {
   if (w.endsWith('ies') && w.length > 4) return w.slice(0, -3) + 'y';
   if (w.endsWith('sses')) return w.slice(0, -2);
   if (w.endsWith('s') && !/(ss|us|is|ys)$/.test(w)) w = w.slice(0, -1);
+  if ((w.endsWith('elling') && w.length >= 9) || (w.endsWith('elled') && w.length >= 8)) return w.replace(/l(?:ing|ed)$/, '');
   if (w.endsWith('ing') && w.length >= 7) return w.slice(0, -3);
   if (w.endsWith('ed') && w.length >= 6 && !w.endsWith('eed')) return w.slice(0, -2);
   return w;
@@ -63,6 +64,18 @@ export class Index {
       }
     });
     this.titleLen = docs.titles.map((t) => new Set(tokens(t)).size || 1);
+    this.titleSet = new Set(docs.titles.map((t) => fold(t)));
+  }
+
+  // Words a reader means but articles title differently: "by train" is
+  // "Rail travel in ...", "in Spanish" is the Spanish phrasebook.
+  expand(query, q) {
+    const extra = [];
+    if (/\b(?:trains?|by train|train (?:station|ticket|pass|travel))\b/i.test(query) && !/\btraining\b/i.test(query)) extra.push('rail');
+    for (const m of query.matchAll(/\bin ([A-Za-z][a-z]+(?: [A-Z][a-z]+)?)\b/g)) {
+      if (this.titleSet.has(fold(m[1]) + ' phrasebook')) { extra.push('phrasebook'); break; }
+    }
+    return extra.length ? q.concat(extra.filter((w) => !q.includes(w))) : q;
   }
 
   termId(w) {
@@ -99,8 +112,9 @@ export class Index {
   }
 
   search(query, { k = 8, perDoc = 2, docFilter = null } = {}) {
-    const q = tokens(query);
-    if (!q.length) return [];
+    const q0 = tokens(query);
+    if (!q0.length) return [];
+    const q = this.expand(query, q0);
     const counts = new Map();
     for (const w of q) counts.set(w, (counts.get(w) || 0) + 1);
     const k1 = 1.2, b = 0.72;

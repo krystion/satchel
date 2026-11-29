@@ -7,7 +7,7 @@ export const MODELS = {
     file: 'Qwen3.5-0.8B-Q4_K_M.gguf',
     url: 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf',
     bytes: 532517120,
-    note: 'Any iPhone with iOS 17 or later. Writes a short answer in about 15 to 40 seconds.',
+    note: 'Any iPhone with iOS 17 or later. On the test runner (4 cores, no GPU) a short answer takes about a minute.',
     passages: 5,
   },
   full: {
@@ -16,7 +16,7 @@ export const MODELS = {
     file: 'Qwen3.5-2B-Q4_K_M.gguf',
     url: 'https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf',
     bytes: 1281000000,
-    note: 'iPhone 15 Pro, 16 or 17 (8 GB of memory). Better reasoning, roughly twice as slow.',
+    note: 'iPhone 15 Pro, 16 or 17 (8 GB of memory). Better reasoning, about twice as slow.',
     passages: 6,
   },
 };
