@@ -1,0 +1,236 @@
+# Practical articles added on top of the Level 4 vital list:
+# first aid, survival, outdoors, travel health, repair and everyday know-how.
+First aid
+Cardiopulmonary resuscitation
+Automated external defibrillator
+Recovery position
+Choking
+Abdominal thrusts
+Bleeding
+Tourniquet
+Pressure dressing
+Wound
+Burn
+Sunburn
+Bone fracture
+Splint (medicine)
+Sprain
+Concussion
+Head injury
+Spinal cord injury
+Shock (circulatory)
+Anaphylaxis
+Epinephrine autoinjector
+Asthma
+Heart attack
+Stroke
+Seizure
+Hypoglycemia
+Hypothermia
+Frostbite
+Heat stroke
+Heat exhaustion
+Dehydration
+Oral rehydration therapy
+Drowning
+Electrical injury
+Lightning injury
+Carbon monoxide poisoning
+Poisoning
+Snakebite
+Spider bite
+Dog bite
+Bee sting
+Tick-borne disease
+Lyme disease
+Rabies
+Tetanus
+Altitude sickness
+High-altitude pulmonary edema
+High-altitude cerebral edema
+Decompression sickness
+Motion sickness
+Jet lag
+Traveler's diarrhea
+Food poisoning
+Malaria
+Dengue fever
+Cholera
+Typhoid fever
+Hepatitis A
+Yellow fever
+Mosquito-borne disease
+Insect repellent
+DEET
+Sunscreen
+Water purification
+Portable water purification
+Boiling
+Water chlorination
+Solar water disinfection
+Survival skills
+Wilderness first aid
+Bushcraft
+Fire making
+Shelter (building)
+Hiking
+Backpacking (hiking)
+Leave No Trace
+Navigation
+Orienteering
+Compass
+Map
+Topographic map
+Map projection
+Global Positioning System
+Celestial navigation
+Dead reckoning
+Latitude
+Longitude
+Time zone
+Knot
+List of knots
+Bowline
+Clove hitch
+Avalanche
+Flash flood
+Tsunami
+Earthquake
+Tropical cyclone
+Tornado
+Wildfire
+Lightning
+Hypoxia (medicine)
+Emergency telephone number
+Emergency evacuation
+Food preservation
+Canning
+Fermentation in food processing
+Foodborne illness
+Edible mushroom
+Mushroom poisoning
+Poisonous plant
+Allergy
+Antibiotic
+Antiseptic
+Paracetamol
+Ibuprofen
+Aspirin
+Antihistamine
+Vaccination
+Passport
+Visa (document)
+Travel insurance
+Currency
+Exchange rate
+Tipping
+Electrical outlet
+Mains electricity by country
+AC power plugs and sockets
+Left- and right-hand traffic
+Driving licence
+International Driving Permit
+Hostel
+Couchsurfing
+Rail transport
+Bicycle
+Bicycle maintenance
+Puncture (tire)
+Car battery
+Jump start (vehicle)
+Flat tire
+Solar panel
+Battery (electricity)
+Lithium-ion battery
+Fuse (electrical)
+Multimeter
+Soldering
+Duct tape
+Morse code
+Amateur radio
+Citizens band radio
+Radio propagation
+Weather forecasting
+Cloud
+Beaufort scale
+Humidity
+Dew point
+Wind chill
+Heat index
+UV index
+Ozone layer
+Calorie
+Nutrition
+Vitamin
+Scurvy
+Protein (nutrient)
+Carbohydrate
+Fat
+Sleep
+Exercise
+Mental health
+Panic attack
+Grief
+Infant
+Pregnancy
+Childbirth
+Breastfeeding
+Contraception
+Sexually transmitted infection
+HIV/AIDS
+Tuberculosis
+Influenza
+Common cold
+COVID-19
+Measles
+Hand washing
+Sanitation
+Pit latrine
+Composting
+Gardening
+Seed saving
+Crop rotation
+Soil
+Irrigation
+Rainwater harvesting
+Well
+Cooking
+Bread
+Rice
+Pasta
+Beans
+Fishing
+Fishing knot
+Foraging
+Trapping
+Camping
+Tent
+Sleeping bag
+Layered clothing
+Wool
+Down feather
+Cotton
+Polyester
+Kitchen knife
+Sharpening
+Axe
+Saw
+Hammer
+Screwdriver
+Wrench
+Plumbing
+Electrical wiring
+Circuit breaker
+Generator (electricity)
+Inverter (electrical)
+Smartphone
+Wi-Fi
+Bluetooth
+Cellular network
+Satellite phone
+Email
+Password
+Two-factor authentication
+Phishing
+Encryption
+Backup

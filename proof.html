@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satchel test runs</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+<style>body { padding-bottom: 40px; } .view { padding-top: 10px; }</style>
+</head>
+<body>
+<header class="bar">
+  <h1 class="mark"><a href="./" style="color:inherit;text-decoration:none">Satchel</a></h1>
+  <span class="state">Test runs</span>
+</header>
+<main>
+  <section class="view">
+    <h2 class="page-title">What happens with the network off</h2>
+    <p>Each run below was made by the build on GitHub Actions, in a browser set to iPhone 15 size. The script opens the app, saves the library, downloads the model, then switches the network off and stops the web server. It reloads the app and asks the questions. Every file has to come from the phone's own storage at that point, and any request that leaves the device is counted.</p>
+    <p class="fine">WebKit is the engine inside Safari on iPhone; the Linux build used here has no WebGPU, so these timings are CPU only. A phone with WebGPU (iOS 26) is usually faster. Runner: 4 shared cores, no GPU.</p>
+    <h3 class="rule-head">Runs</h3>
+    <table class="runs" id="runs"><tr><td>Loading</td></tr></table>
+    <h3 class="rule-head">Retrieval check</h3>
+    <p id="ret" class="fine"></p>
+    <table class="runs" id="ret-table"></table>
+    <h3 class="rule-head">Answers</h3>
+    <div id="transcripts"></div>
+  </section>
+</main>
+<script type="module">
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const get = (f) => fetch('proof/' + f, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const idx = await get('index.json');
+const runs = idx ? (await Promise.all(idx.runs.map(get))).filter(Boolean) : [];
+const names = { light: 'Qwen3.5 0.8B', full: 'Qwen3.5 2B', none: 'sources only' };
+const findStep = (r, n) => r.steps.find((s) => s.name === n) || {};
+document.querySelector('#runs').innerHTML = runs.length ? '<tr><th>Browser</th><th>Writer</th><th>Asked offline</th><th>Median answer</th><th>Requests off device</th></tr>' + runs.map((r) => {
+  const t = r.answers.map((a) => a.wallSeconds).sort((a, b) => a - b);
+  const med = t.length ? t[Math.floor(t.length / 2)].toFixed(1) + ' s' : '-';
+  const done = findStep(r, 'offline session done');
+  const err = findStep(r, 'error');
+  return `<tr><td>${esc(r.browser)}</td><td>${esc(names[r.model] || r.model)}</td><td class="n">${r.answers.length}${err.message ? ' (stopped: ' + esc(err.message.split('\n')[0].slice(0, 90)) + ')' : ''}</td><td class="n">${med}</td><td class="n">${done.externalRequests ?? '-'}</td></tr>`;
+}).join('') : '<tr><td>No runs published yet.</td></tr>';
+
+const ret = await get('retrieval.json');
+if (ret) {
+  document.querySelector('#ret').textContent = `${ret.questions} research questions with known answer articles. The right article is the first result for ${Math.round(ret.hitAt1 * 100)}% of them and in the top five for ${Math.round(ret.hitAt5 * 100)}% (MRR ${ret.mrr}).`;
+  document.querySelector('#ret-table').innerHTML = '<tr><th>Question</th><th>Rank</th><th>Top results</th></tr>' + ret.rows.map((r) => `<tr><td>${esc(r.q)}</td><td class="n">${r.rank ?? 'missed'}</td><td>${esc(r.top.join('; '))}</td></tr>`).join('');
+}
+
+const cite = (t) => esc(t).replace(/\[(\d+)\]/g, '<sup>$1</sup>').replace(/\n/g, '<br>');
+document.querySelector('#transcripts').innerHTML = runs.map((r) => `
+  <h3 class="rule-head">${esc(r.browser)}, ${esc(names[r.model] || r.model)}, ${esc((r.started || '').slice(0, 16).replace('T', ' '))} UTC</h3>
+  ${(idx.shots || []).filter((s) => s.startsWith(`${r.browser}-${r.model}-`)).slice(0, 2).map((s) => `<img class="shot" src="proof/${esc(s)}" alt="${esc(s)}" width="393" loading="lazy">`).join('')}
+  ${r.answers.map((a) => `<div class="transcript"><h3>${esc(a.question)}</h3><p class="kicker">${esc(a.kind)}</p>
+    <div class="prose"><p>${cite(a.text)}</p></div><p class="runline">${esc(a.run)} &middot; ${a.wallSeconds.toFixed(1)} s from tap to finished answer</p>
+    <ol class="fine">${a.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`).join('')}`).join('');
+</script>
+</body>
+</html>

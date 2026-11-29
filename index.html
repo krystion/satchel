@@ -1,17 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="A minimal Vite + React + TypeScript template with automatic deployment to GitHub Pages via GitHub Actions."
-    />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <title>Vite GitHub Pages Template</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satchel - offline research for iPhone</title>
+<meta name="description" content="Ask research questions with no signal. 12,000 Wikipedia and Wikivoyage articles and a small language model, all stored on the phone.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Satchel">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="mark">Satchel</h1>
+  <button class="state" id="state" type="button" data-go="setup">Checking storage</button>
+</header>
+
+<main>
+  <section id="view-ask" class="view" data-view="ask">
+    <form id="ask" class="ask" autocomplete="off">
+      <label for="q" class="vh">Question</label>
+      <textarea id="q" rows="2" placeholder="Ask about a place, an idea, a symptom, a word in another language" enterkeyhint="search"></textarea>
+      <div class="ask-row">
+        <span class="writer" id="writer-label">Sources only</span>
+        <button type="submit" class="go">Ask</button>
+      </div>
+    </form>
+
+    <div id="answer" class="answer" hidden>
+      <p class="kicker" id="answer-kind"></p>
+      <h2 class="question" id="answer-q"></h2>
+      <div class="prose" id="answer-text"></div>
+      <p class="runline" id="answer-run"></p>
+      <div class="answer-tools">
+        <button type="button" id="save-answer" class="link">Save answer</button>
+        <button type="button" id="stop" class="link" hidden>Stop writing</button>
+        <button type="button" id="write-again" class="link" hidden>Write with the model</button>
+      </div>
+      <h3 class="rule-head">Sources</h3>
+      <ol class="sources" id="answer-sources"></ol>
+    </div>
+
+    <div id="try" class="try">
+      <h3 class="rule-head">Questions to try</h3>
+      <ul class="plain" id="examples"></ul>
+      <p class="fine">Answers come from the articles saved on this phone. The model writes a summary and cites the passages it used; tap a number to read the passage.</p>
+    </div>
+  </section>
+
+  <section id="view-library" class="view" data-view="library" hidden>
+    <div class="seg" role="tablist" id="lib-seg">
+      <button type="button" role="tab" data-src="0" aria-selected="true">Wikipedia</button>
+      <button type="button" role="tab" data-src="1" aria-selected="false">Wikivoyage</button>
+      <button type="button" role="tab" data-src="p" aria-selected="false">Phrasebooks</button>
+    </div>
+    <label for="lib-filter" class="vh">Filter titles</label>
+    <input id="lib-filter" class="filter" type="search" placeholder="Filter titles">
+    <p class="fine" id="lib-count"></p>
+    <ul class="titles" id="lib-list"></ul>
+  </section>
+
+  <section id="view-reader" class="view" data-view="reader" hidden>
+    <button type="button" class="back link" id="reader-back">Back</button>
+    <article class="reader" id="reader"></article>
+  </section>
+
+  <section id="view-saved" class="view" data-view="saved" hidden>
+    <h2 class="page-title">Saved answers</h2>
+    <ul class="saved" id="saved-list"></ul>
+    <p class="fine" id="saved-empty">Nothing saved yet. Answers you save stay on this phone.</p>
+  </section>
+
+  <section id="view-setup" class="view" data-view="setup" hidden>
+    <h2 class="page-title">Set up for offline use</h2>
+
+    <div class="step" id="step-home">
+      <h3><span class="num">1</span>Add Satchel to your Home Screen</h3>
+      <p id="home-text">In Safari, tap the Share button, then <b>Add to Home Screen</b>, and open Satchel from the new icon. A Home Screen app keeps its own storage, so do steps 2 and 3 from there.</p>
+    </div>
+
+    <div class="step" id="step-library">
+      <h3><span class="num">2</span>Save the library</h3>
+      <p id="lib-text">Loading library details.</p>
+      <div class="meter" hidden id="lib-meter"><span></span></div>
+      <p class="fine" id="lib-progress"></p>
+      <button type="button" class="go" id="lib-save">Save library</button>
+    </div>
+
+    <div class="step" id="step-model">
+      <h3><span class="num">3</span>Choose a writer</h3>
+      <p>The library works without a model: Satchel picks the sentences that answer your question and cites them. A model reads those passages and writes a proper answer. It runs on the phone, with no network.</p>
+      <ul class="choices" id="models"></ul>
+      <div class="meter" hidden id="model-meter"><span></span></div>
+      <p class="fine" id="model-progress"></p>
+    </div>
+
+    <h3 class="rule-head">This device</h3>
+    <dl class="facts" id="facts"></dl>
+    <p class="fine"><a href="proof.html">Test runs</a> with timings, in a phone-sized browser with the network switched off. <a href="https://github.com/krystion/satchel">Source code</a> (MIT). Article text from Wikipedia and Wikivoyage, CC BY-SA 4.0.</p>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button type="button" data-go="ask" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Ask</button>
+  <button type="button" data-go="library">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.8 1-4 15-3.8-1z"/></svg>Library</button>
+  <button type="button" data-go="saved">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Saved</button>
+  <button type="button" data-go="setup">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Setup</button>
+</nav>
+
+<script type="module" src="app.js"></script>
+</body>
 </html>

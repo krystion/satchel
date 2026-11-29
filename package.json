@@ -1,22 +1,16 @@
 {
-  "name": "vite-github-pages-template",
-  "private": true,
+  "name": "satchel",
   "version": "1.0.0",
+  "private": true,
+  "description": "Offline research on iPhone: saved Wikipedia and Wikivoyage articles plus a small on-device language model",
+  "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "build": "sh tools/ci-build.sh",
+    "eval": "node tools/eval.mjs data",
+    "e2e": "node tests/e2e.mjs chromium light"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.0",
-    "typescript": "^5.7.0",
-    "vite": "^6.0.0"
+    "playwright": "1.65.1"
   }
 }
